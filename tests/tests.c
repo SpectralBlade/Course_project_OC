@@ -130,7 +130,7 @@ static bool stress(unsigned char *memory)
         uint32_t seed = 19;
         size_t successes = 0;
         for (size_t step = 0; step < STEPS; ++step) {
-            seed = seed * 1664525u + 1013904223u;
+            seed = (uint32_t)((uint64_t)seed * 1664525u + 1013904223u);
             Slot *s = &slots[(seed >> 16) % SLOTS];
             if (s->data) {
                 CHECK(intact(s) && freeBlock(a, s->data));

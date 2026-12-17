@@ -78,7 +78,11 @@ int64_t timerTicks(void)
     if (clock_gettime(CLOCK_MONOTONIC, &now) != 0) {
         return -1;
     }
-    return (int64_t)now.tv_sec * timerFrequency() + now.tv_nsec;
+    const int64_t frequency = timerFrequency();
+    if (now.tv_sec < 0 || now.tv_sec > (INT64_MAX - now.tv_nsec) / frequency) {
+        return -1;
+    }
+    return (int64_t)now.tv_sec * frequency + now.tv_nsec;
 }
 
 #else

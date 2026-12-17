@@ -28,7 +28,7 @@ static size_t request_size(Workload workload, uint32_t *state)
     if (workload == FIXED) {
         return 64;
     }
-    *state = 1664525u * *state + 1013904223u;
+    *state = (uint32_t)((uint64_t)*state * 1664525u + 1013904223u);
     return 1 + (*state >> 22);
 }
 
