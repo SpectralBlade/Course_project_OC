@@ -184,7 +184,7 @@ int main(int argc, char **argv)
                 return EXIT_FAILURE;
             }
             bool passed = tests[i].run(memory);
-            return releasePages(memory) && passed ? EXIT_SUCCESS : EXIT_FAILURE;
+            return releasePages(memory, POOL) && passed ? EXIT_SUCCESS : EXIT_FAILURE;
         }
     }
     return EXIT_FAILURE;

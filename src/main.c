@@ -206,7 +206,7 @@ int main(void)
 {
     const int64_t frequency = timerFrequency();
     if (frequency <= 0) {
-        fputs("QueryPerformanceFrequency failed.\n", stderr);
+        fputs("Timer frequency unavailable.\n", stderr);
         return EXIT_FAILURE;
     }
     void *memory = reservePages(TIMING_POOL);
@@ -217,5 +217,5 @@ int main(void)
     if (!success) {
         fputs("Measurement failed: check pool capacity and timer.\n", stderr);
     }
-    return releasePages(memory) && success ? EXIT_SUCCESS : EXIT_FAILURE;
+    return releasePages(memory, TIMING_POOL) && success ? EXIT_SUCCESS : EXIT_FAILURE;
 }
