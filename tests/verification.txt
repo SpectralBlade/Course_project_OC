@@ -1,0 +1,82 @@
+Windows 10.0.26300.0
+gcc.exe (GCC) 15.2.0
+x86_64-w64-mingw32
+cmake version 4.3.1
+FLAGS = -Werror -O3 -DNDEBUG -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion
+cmake --build cmake-build-debug
+[0/1] Re-running CMake...
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: C:/Users/Xiaomi Book Pro 2026/CLionProjects/course_project_OC/cmake-build-debug
+[1/9] Building C object CMakeFiles/allocators.dir/src/allocator.c.obj
+[2/9] Building C object CMakeFiles/course_project_OC.dir/src/main.c.obj
+[3/9] Building C object CMakeFiles/allocator_tests.dir/tests/tests.c.obj
+[4/9] Linking C static library liballocators.a
+[5/9] Building C object CMakeFiles/platform.dir/src/platform.c.obj
+[6/9] Linking C static library libplatform.a
+[7/9] Linking C executable course_project_OC.exe
+[8/9] Linking C executable allocator_tests.exe
+ctest --test-dir cmake-build-debug --output-on-failure
+Test project C:/Users/Xiaomi Book Pro 2026/CLionProjects/course_project_OC/cmake-build-debug
+    Start 1: basic
+1/6 Test #1: basic ............................   Passed    0.08 sec
+    Start 2: best_fit
+2/6 Test #2: best_fit .........................   Passed    0.01 sec
+    Start 3: power_of_two
+3/6 Test #3: power_of_two .....................   Passed    0.01 sec
+    Start 4: exhaustion
+4/6 Test #4: exhaustion .......................   Passed    0.02 sec
+    Start 5: stress
+5/6 Test #5: stress ...........................   Passed    0.05 sec
+    Start 6: benchmark
+6/6 Test #6: benchmark ........................   Passed    0.34 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   0.67 sec
+ctest --test-dir build-release --output-on-failure
+Test project C:/Users/Xiaomi Book Pro 2026/CLionProjects/course_project_OC/build-release
+    Start 1: basic
+1/6 Test #1: basic ............................   Passed    0.09 sec
+    Start 2: best_fit
+2/6 Test #2: best_fit .........................   Passed    0.01 sec
+    Start 3: power_of_two
+3/6 Test #3: power_of_two .....................   Passed    0.02 sec
+    Start 4: exhaustion
+4/6 Test #4: exhaustion .......................   Passed    0.02 sec
+    Start 5: stress
+5/6 Test #5: stress ...........................   Passed    0.04 sec
+    Start 6: benchmark
+6/6 Test #6: benchmark ........................   Passed    0.37 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   0.56 sec
+.\build-release\course_project_OC.exe
+Variant 19 | Capacity: 1048576 bytes | seed: 19
+Scenario          Allocator     Blocks      Payload      Usage
+64 B              Best Fit       13106       838784      79.99%
+64 -> 200 B       Best Fit        4680       936000      89.26%
+1..1024 B         Best Fit        1955      1002222      95.58%
+64 B              Power 2^n       8187       523968      49.97%
+64 -> 200 B       Power 2^n          0            0       0.00%
+1..1024 B         Power 2^n       1449       752336      71.75%
+
+Time: median of 11 runs, 1024 operations per batch, 8388608 bytes
+Scenario          Allocator         alloc ns        free ns
+64 B              Best Fit              2.44           2.05
+64 B              Power 2^n             3.42           2.83
+1..1024 B         Best Fit              4.69           2.05
+1..1024 B         Power 2^n             5.57           4.98
+reuse holes       Best Fit            171.68          82.91
+reuse holes       Power 2^n             6.25           4.69
+From build-release: gcc -std=c11 -O0 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Werror -fanalyzer -c -I../src ../src/allocator.c ../src/platform.c ../src/main.c ../tests/tests.c
+GCC exit code: 0
+SHA256
+A900030E9EACE26BF5BB5D08FE1A4DD48399126FA3E738EB74E4BD2BE6D8DA2B  CMakeLists.txt
+826CA1D1124E2760A080C7E5891240A83BF3D879033B753453A78566EB4A6030  src\allocator.h
+24950197E59A6B56D0028637C85C0FEA37D42E73EA4A18211D427B8E06A0F6B3  src\allocator.c
+DBBA97E76D52E5A8AD7B4D5CDD4837B6F6CE0EFCE7EAB69E141D30810AA0F9B0  src\platform.h
+EE954EED5227B2BA2C27FE3982119B984D58B79B4D150FD67A4A6490EFBD350F  src\platform.c
+6E222D81D1BABD707FBDAD94ED8EA7E7B37F050F0A06F45C487CF44E35DEAB89  src\main.c
+CF5E9BDD4B3B97A129058E24B5ABAFE8E8AE82A7CDCBA93A9B05FF6C4FB801D6  tests\tests.c
